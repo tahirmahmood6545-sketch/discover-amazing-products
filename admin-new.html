@@ -29,9 +29,9 @@ button{padding:11px 16px;margin:5px 6px 5px 0;background:var(--gold);color:#1713
 </section></div>
 <script>
 (() => {
-const URL="https://gygjxlfxnirmxdwzqoft.supabase.co";
+const SUPABASE_URL="https://gygjxlfxnirmxdwzqoft.supabase.co";
 const KEY="sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
-const db=window.supabase.createClient(URL,KEY), $=id=>document.getElementById(id);
+const db=window.supabase.createClient(SUPABASE_URL,KEY), $=id=>document.getElementById(id);
 const msg=(id,t,kind="")=>{$(id).textContent=t;$(id).className="message "+kind;};
 const hide=id=>$(id).classList.add("hidden");
 const err=e=>{let m=e?.message||"Unknown error";if(/invalid login credentials/i.test(m))return "Email or password is incorrect. Use Send Password Recovery to set a new password.";if(/row-level security|permission denied|not allowed/i.test(m))return "Supabase login worked, but table permissions (RLS) blocked this action.";if(/relation .* does not exist|could not find the table/i.test(m))return "Supabase could not find the products table.";return m;};
