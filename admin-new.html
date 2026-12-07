@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discover Amazing Products — Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0d0d0d;--panel:#191919;--line:#49402b;--gold:#d7b45a;--gold2:#f6d98e;--text:#f6f2e8;--muted:#bcbcbc;--bad:#ff9999;--ok:#9ee2ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px Arial,sans-serif}.wrap{width:min(100% - 28px,1050px);margin:32px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{color:var(--gold2);font-size:clamp(23px,4vw,32px)}h2,h3{color:var(--gold2)}.muted{color:var(--muted);line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;background:#242424;border:1px solid #555;border-radius:6px;color:white;font:inherit}
+button{padding:11px 16px;margin:5px 6px 5px 0;background:var(--gold);color:#17130a;border:0;border-radius:6px;font-weight:bold;cursor:pointer}button.secondary{background:#333;color:white;border:1px solid #666}button.danger{background:#8f3030;color:white}button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.products{display:grid;gap:10px}.product{border:1px solid #444;border-radius:8px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.product strong{color:var(--gold2)}.status{font-size:12px;border:1px solid #666;border-radius:20px;padding:3px 8px;color:var(--muted)}.message{padding:10px 12px;border-radius:6px;background:#242424;margin:12px 0;white-space:pre-wrap}.error{color:var(--bad)}.success{color:var(--ok)}.hidden{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.wrap{margin:20px auto}}
+</style></head><body><div class="wrap">
+<header><div><h1>✦ Discover Amazing Products</h1><p class="muted">Admin Dashboard</p></div><button id="logoutBtn" class="secondary hidden">Log out</button></header>
+<section id="loginPanel" class="panel"><h2>Admin Login</h2><p class="muted">Use the admin email registered in Supabase.</p>
+<label>Admin Email</label><input id="email" type="email" autocomplete="username" placeholder="your-email@example.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn">Login</button><button id="forgotBtn" class="secondary">Send Password Recovery</button><div id="loginMessage" class="message hidden"></div></section>
+<section id="recoveryPanel" class="panel hidden"><h2>Set a New Password</h2><p class="muted">Open this page from the recovery email, then set a new password.</p><label>New Password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button id="updatePasswordBtn">Save New Password</button><div id="recoveryMessage" class="message hidden"></div></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><h2 id="formHeading">Add a Product</h2><input id="productId" type="hidden"><div class="grid">
+<div><label>Product Name *</label><input id="title" placeholder="Product name"></div><div><label>Category</label><input id="category" placeholder="Watches, Fashion, Home"></div>
+<div><label>Price</label><input id="price" placeholder="e.g. USD 29.99"></div><div><label>Visibility</label><select id="status"><option value="draft">Draft (not public)</option><option value="published">Published (visible)</option></select></div>
+<div><label>Image URL</label><input id="imageUrl" type="url" placeholder="https://..."></div><div><label>Affiliate Link *</label><input id="affiliateUrl" type="url" placeholder="https://..."></div></div>
+<label>Description</label><textarea id="description" rows="4" placeholder="Accurate product description"></textarea>
+<button id="saveBtn">Save Product</button><button id="clearBtn" class="secondary">Clear Form</button><div id="formMessage" class="message hidden"></div></div>
+<div class="panel"><h2>Manage Products</h2><p class="muted">Edit or delete products stored in your Supabase products table.</p><button id="refreshBtn" class="secondary">Refresh Products</button><div id="productsMessage" class="message hidden"></div><div id="products" class="products"></div></div>
+</section></div>
+<script>
+(() => {
+const URL="https://gygjxlfxnirmxdwzqoft.supabase.co";
+const KEY="sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
+const db=window.supabase.createClient(URL,KEY), $=id=>document.getElementById(id);
+const msg=(id,t,kind="")=>{$(id).textContent=t;$(id).className="message "+kind;};
+const hide=id=>$(id).classList.add("hidden");
+const err=e=>{let m=e?.message||"Unknown error";if(/invalid login credentials/i.test(m))return "Email or password is incorrect. Use Send Password Recovery to set a new password.";if(/row-level security|permission denied|not allowed/i.test(m))return "Supabase login worked, but table permissions (RLS) blocked this action.";if(/relation .* does not exist|could not find the table/i.test(m))return "Supabase could not find the products table.";return m;};
+function loginView(){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logoutBtn").classList.add("hidden");}
+function dashboardView(){$("loginPanel").classList.add("hidden");$("recoveryPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");load();}
+$("loginBtn").onclick=async()=>{hide("loginMessage");let email=$("email").value.trim(),password=$("password").value;if(!email||!password)return msg("loginMessage","Enter email and password.","error");$("loginBtn").disabled=true;let {error}=await db.auth.signInWithPassword({email,password});$("loginBtn").disabled=false;if(error)msg("loginMessage",err(error),"error");};
+$("forgotBtn").onclick=async()=>{hide("loginMessage");let email=$("email").value.trim();if(!email)return msg("loginMessage","Enter your admin email first.","error");$("forgotBtn").disabled=true;let {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$("forgotBtn").disabled=false;if(error)msg("loginMessage","Recovery email failed: "+err(error),"error");else msg("loginMessage","Recovery email requested. Check Inbox and Spam, then open the link on this same website.","success");};
+$("updatePasswordBtn").onclick=async()=>{let p=$("newPassword").value;if(p.length<8)return msg("recoveryMessage","Password must be at least 8 characters.","error");let {error}=await db.auth.updateUser({password:p});if(error)msg("recoveryMessage",err(error),"error");else{msg("recoveryMessage","Password updated. You can now log in with it.","success");$("newPassword").value="";}};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();loginView();};
+$("clearBtn").onclick=()=>{["productId","title","category","price","imageUrl","affiliateUrl","description"].forEach(x=>$(x).value="");$("status").value="draft";$("formHeading").textContent="Add a Product";$("saveBtn").textContent="Save Product";hide("formMessage");};
+$("refreshBtn").onclick=load;
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("saveBtn").onclick=async()=>{hide("formMessage");let title=$("title").value.trim(),affiliate_url=$("affiliateUrl").value.trim();if(!title||!affiliate_url)return msg("formMessage","Product name and affiliate link are required.","error");try{new URL(affiliate_url)}catch{return msg("formMessage","Enter a valid affiliate URL starting with https://","error");}
+let rec={title,category:$("category").value.trim(),price:$("price").value.trim(),image_url:$("imageUrl").value.trim(),affiliate_url,description:$("description").value.trim(),status:$("status").value,updated_at:new Date().toISOString()};
+$("saveBtn").disabled=true;let id=$("productId").value;let result=id?await db.from("products").update(rec).eq("id",id):await db.from("products").insert(rec);$("saveBtn").disabled=false;if(result.error)return msg("formMessage","Save failed: "+err(result.error),"error");msg("formMessage","Product saved successfully.","success");$("clearBtn").click();load();};
+async function load(){hide("productsMessage");$("products").innerHTML='<p class="muted">Loading…</p>';let {data,error}=await db.from("products").select("id,title,category,price,image_url,affiliate_url,description,status,created_at").order("created_at",{ascending:false});if(error){$("products").innerHTML="";return msg("productsMessage","Could not load products: "+err(error),"error");}if(!data?.length){$("products").innerHTML='<p class="muted">No products yet. Add your first product above.</p>';return;}
+$("products").innerHTML=data.map(p=>`<article class="product"><div><strong>${safe(p.title)}</strong><div class="muted">${safe(p.category||"Uncategorized")} · ${safe(p.price||"No price")}</div><span class="status">${safe(p.status||"draft")}</span></div><div><button class="secondary" data-edit="${safe(p.id)}">Edit</button><button class="danger" data-del="${safe(p.id)}">Delete</button></div></article>`).join("");
+$("products").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{let p=data.find(x=>String(x.id)===b.dataset.edit);$("productId").value=p.id;$("title").value=p.title||"";$("category").value=p.category||"";$("price").value=p.price||"";$("imageUrl").value=p.image_url||"";$("affiliateUrl").value=p.affiliate_url||"";$("description").value=p.description||"";$("status").value=p.status||"draft";$("formHeading").textContent="Edit Product";$("saveBtn").textContent="Update Product";scrollTo({top:0,behavior:"smooth"});});
+$("products").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this product?"))return;let {error}=await db.from("products").delete().eq("id",b.dataset.del);if(error)return msg("productsMessage","Delete failed: "+err(error),"error");msg("productsMessage","Product deleted.","success");load();});}
+db.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){$("loginPanel").classList.add("hidden");$("recoveryPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");}else if(session)dashboardView();else loginView();});
+db.auth.getSession().then(({data})=>{if(data.session)dashboardView();else loginView();});
+})();
+</script></body></html>
