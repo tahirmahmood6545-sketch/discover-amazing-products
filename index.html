@@ -88,10 +88,15 @@
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="wrap foot">
-     
-// Load published products from Supabase
+ 
+<footer id="contact">
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals</span>
+    <span>Thank you for visiting!</span>
+  </div>
+</footer>
+
+<script>
 const SUPABASE_URL = "https://gygjxlfxnirmxdwzqoft.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
 
@@ -158,20 +163,14 @@ async function loadProducts() {
     }).join("");
 
   } catch (error) {
+    console.error(error);
     list.innerHTML = "<p>Products could not be loaded. Please try again later.</p>";
   }
 }
 
+document.getElementById("year").textContent = new Date().getFullYear();
 loadProducts();
+</script>
 
-          <div class="deal">
-            <span class="price">${product.price}</span>
-            <a href="${product.url}" target="_blank" rel="noopener noreferrer">View Deal</a>
-          </div>
-        </div>
-      </article>
-    `).join("");
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
