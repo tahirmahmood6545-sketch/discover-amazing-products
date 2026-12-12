@@ -49,7 +49,7 @@ header {
 }
 nav {
   display:flex;
-  gap:20px;
+  gap:16px;
   flex-wrap:wrap;
 }
 nav a {
@@ -108,10 +108,7 @@ h2 { margin:0; font-size:28px; }
   font-size:14px;
 }
 
-/* Search */
-.search-box {
-  margin:0 0 25px;
-}
+.search-box { margin:0 0 25px; }
 .search-box input {
   width:100%;
   padding:14px 16px;
@@ -122,11 +119,8 @@ h2 { margin:0; font-size:28px; }
   font-size:16px;
   outline:none;
 }
-.search-box input:focus {
-  border-color:var(--gold);
-}
+.search-box input:focus { border-color:var(--gold); }
 
-/* Categories */
 .category-list {
   display:flex;
   flex-wrap:wrap;
@@ -150,7 +144,6 @@ h2 { margin:0; font-size:28px; }
   font-weight:bold;
 }
 
-/* Products */
 .products {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -207,27 +200,30 @@ h2 { margin:0; font-size:28px; }
   font-size:13px;
   font-weight:bold;
 }
-.deal a:hover { background:var(--gold-light); }
+.message { color:var(--muted); padding:20px 0; }
+.note { color:var(--muted); font-size:12px; margin-top:25px; }
 
-.message {
-  color:var(--muted);
-  padding:20px 0;
-}
-.note {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:25px;
-}
-
-.about {
+.info-section {
   background:#111;
   border-top:1px solid #302719;
   border-bottom:1px solid #302719;
 }
-.about p {
-  max-width:760px;
+.info-section p {
+  max-width:800px;
   color:var(--muted);
 }
+.info-section a {
+  color:var(--gold-light);
+}
+.info-card {
+  background:var(--panel);
+  border:1px solid #302719;
+  border-radius:8px;
+  padding:22px;
+  margin-top:18px;
+}
+.info-card h3 { color:var(--gold-light); }
+
 footer {
   padding:28px 0;
   color:var(--muted);
@@ -242,6 +238,7 @@ footer .foot {
 footer a {
   color:var(--gold-light);
   text-decoration:none;
+  margin-right:12px;
 }
 
 @media(max-width:760px) {
@@ -264,8 +261,9 @@ footer a {
     <nav aria-label="Main navigation">
       <a href="#deals">Latest Deals</a>
       <a href="#categories">Categories</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#privacy">Privacy Policy</a>
     </nav>
   </div>
 </header>
@@ -282,7 +280,6 @@ footer a {
 </section>
 
 <section id="deals" class="wrap">
-
   <div class="section-head">
     <div>
       <div class="eyebrow">Hand-picked for you</div>
@@ -292,12 +289,8 @@ footer a {
   </div>
 
   <div class="search-box">
-    <input
-      type="search"
-      id="product-search"
-      placeholder="Search products..."
-      aria-label="Search products"
-    >
+    <input type="search" id="product-search"
+      placeholder="Search products..." aria-label="Search products">
   </div>
 
   <div id="categories" class="category-list">
@@ -313,27 +306,100 @@ footer a {
     If you buy through them, we may earn a commission at no extra cost to you.
     Product availability and prices can change; please confirm details on the seller's website.
   </p>
-
 </section>
 
-<section id="about" class="about">
+<section id="about" class="info-section">
   <div class="wrap">
     <div class="eyebrow">A little about us</div>
-    <h2>Find your next favourite thing</h2>
+    <h2>About Us</h2>
     <p>
-      Discover Amazing Products &amp; Exclusive Deals shares product ideas
-      and special offers to help visitors explore items from online stores.
-      We aim to make discovering useful products simple and enjoyable.
+      Welcome to Discover Amazing Products &amp; Exclusive Deals.
+      We share useful products, interesting finds, and online shopping deals
+      to help visitors discover items that may make everyday life easier.
     </p>
+    <p>
+      Our goal is to make discovering products simple and enjoyable.
+      We may share affiliate links to products sold by other online stores.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">We would love to hear from you</div>
+    <h2>Contact Us</h2>
+    <p>
+      Have a question about our website or a product?
+      You can contact us by email.
+    </p>
+    <div class="info-card">
+      <h3>Email Support</h3>
+      <p>
+        Email:
+        <a href="mailto:tahirmahmood6545@gmail.com">
+          tahirmahmood6545@gmail.com
+        </a>
+      </p>
+      <p>We welcome your questions, feedback, and suggestions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="info-section">
+  <div class="wrap">
+    <div class="eyebrow">Your privacy matters</div>
+    <h2>Privacy Policy</h2>
+
+    <h3>Information We Collect</h3>
+    <p>
+      This website does not ask visitors to create an account or provide
+      personal information to browse products. If you contact us by email,
+      we may receive the information you choose to send.
+    </p>
+
+    <h3>Cookies and Third-Party Websites</h3>
+    <p>
+      Our website may use basic technologies required for its operation.
+      When you click an affiliate link, you may be taken to a third-party
+      shopping website. That website may use cookies or other tracking
+      technologies under its own privacy policy.
+    </p>
+
+    <h3>Affiliate Links</h3>
+    <p>
+      Some links may be affiliate links. We may earn a commission if you
+      make a purchase through these links, at no extra cost to you.
+    </p>
+
+    <h3>External Websites</h3>
+    <p>
+      We are not responsible for the privacy practices, content, products,
+      or policies of external websites. Please review their policies before
+      making a purchase or sharing personal information.
+    </p>
+
+    <h3>Contact About Privacy</h3>
+    <p>
+      If you have questions about this Privacy Policy, contact us at
+      <a href="mailto:tahirmahmood6545@gmail.com">
+        tahirmahmood6545@gmail.com
+      </a>.
+    </p>
+
+    <p><strong>Last updated: December 2026</strong></p>
   </div>
 </section>
 
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap foot">
     <span>© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals</span>
-    <span>Thank you for visiting!</span>
+    <span>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy Policy</a>
+    </span>
   </div>
 </footer>
 
@@ -393,9 +459,7 @@ function renderProducts() {
       product.description
     ].join(" ").toLowerCase();
 
-    const matchesSearch = searchableText.includes(searchTerm);
-
-    return matchesCategory && matchesSearch;
+    return matchesCategory && searchableText.includes(searchTerm);
   });
 
   if (!filtered.length) {
