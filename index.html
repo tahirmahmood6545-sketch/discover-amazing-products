@@ -1,263 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover amazing products, useful finds, and exclusive deals. Shop hand-picked finds across fashion, kitchen, home and electronics.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>Discover Amazing Products &amp; Exclusive Deals</title>
+<title>Product Details | Discover Amazing Products &amp; Exclusive Deals</title>
 <style>
-:root{--gold:#d7ad55;--gold2:#f4dc9e;--bg:#090909;--panel:#151515;--panel2:#1d1a14;--muted:#b9b3a7;--line:#382d1c;--white:#f8f5ed}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-a{color:inherit}
-.wrap{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--gold2);font-weight:800;letter-spacing:.4px;font-size:clamp(15px,2.3vw,21px)}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:19px}
-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-nav a{text-decoration:none;color:#e9e1d1;font-size:13px}
-nav a:hover{color:var(--gold2)}
-.hero{position:relative;overflow:hidden;padding:82px 0 78px;background:radial-gradient(ellipse at 78% 25%,#4b3618 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#29200f 0,transparent 42%),linear-gradient(120deg,#111 0%,#090909 68%)}
-.hero:after{content:"✦";position:absolute;right:8%;top:12%;font-size:clamp(130px,24vw,280px);line-height:1;color:rgba(215,173,85,.07);pointer-events:none}
-.hero-inner{position:relative;z-index:1;max-width:760px}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-1.5px;margin:15px 0}
-h1 span{color:var(--gold2)}
-.hero p{max-width:610px;color:#c7c0b3;font-size:16px;margin:0 0 27px}
-.cta{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;text-decoration:none;font-weight:800;padding:13px 23px;border-radius:5px;box-shadow:0 8px 25px #0005}
-.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.trust-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:#c9c0ad;font-size:12px}
-.trust-row span:before{content:"✓";color:var(--gold);font-weight:bold;margin-right:7px}
-section{padding:58px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}
-h2{font-size:clamp(25px,3vw,34px);margin:5px 0 0;line-height:1.2}
-.section-head p{color:var(--muted);font-size:14px;margin:7px 0 0}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.category-tile{min-height:112px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#211b10,#121212);padding:20px;text-decoration:none;display:flex;flex-direction:column;justify-content:center;transition:.2s}
-.category-tile:hover{border-color:var(--gold);transform:translateY(-3px)}
-.category-icon{font-size:25px;margin-bottom:5px}
-.category-tile strong{color:var(--gold2);font-size:15px}
-.category-tile small{color:var(--muted);font-size:12px}
-.deals-section{background:#0d0d0d;border-top:1px solid #201a10;border-bottom:1px solid #201a10}
-.toolbar{display:flex;gap:12px;align-items:center;margin:0 0 17px}
-.search-box{flex:1}
-.search-box input{width:100%;padding:14px 16px;border-radius:6px;border:1px solid #554323;background:#151515;color:white;font-size:15px;outline:none}
-.search-box input:focus{border-color:var(--gold)}
-.category-list{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 25px}
-.category-btn{border:1px solid #5b4828;background:#171717;color:#e8dfcc;padding:8px 15px;border-radius:30px;cursor:pointer;font-size:12px}
-.category-btn:hover,.category-btn.active{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:bold}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#191919,#111);border:1px solid #302719;border-radius:10px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#806333}
-.product-image{height:225px;background:linear-gradient(135deg,#292116,#111);display:grid;place-items:center;color:var(--gold2);font-size:48px;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:contain;background:#fff}
-.card-content{display:flex;flex-direction:column;flex:1;padding:18px}
-.tag{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800}
-.card h3{font-size:16px;line-height:1.4;margin:8px 0}
-.card p{font-size:13px;color:var(--muted);margin:0 0 17px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.deal{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid #302719}
-.price{font-weight:800;color:var(--gold2);font-size:15px}
-.deal a{display:inline-block;background:var(--gold);color:#17120a;padding:9px 13px;border-radius:5px;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
-.card-actions{display:flex;gap:7px;align-items:center}.deal a.details-link{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
-.deal a:hover{background:var(--gold2)}
-.message{color:var(--muted);padding:24px 0;grid-column:1/-1}
-.disclosure{color:#9e978a;font-size:11px;margin-top:25px}
-.why{background:linear-gradient(110deg,#17130c,#101010)}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
-.benefit{padding:21px;border:1px solid var(--line);border-radius:8px;background:#151515}
-.benefit b{display:block;color:var(--gold2);margin-bottom:6px}
-.benefit p{margin:0;color:var(--muted);font-size:13px}
-.info-section{border-top:1px solid #2a2115}
-.info-section p{max-width:800px;color:var(--muted)}
-footer{padding:28px 0;color:var(--muted);font-size:12px;border-top:1px solid #302719}
-.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer a{color:var(--gold2);text-decoration:none;margin-right:13px}
-@media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}
-@media(max-width:560px){.top{padding:13px 0;align-items:flex-start;flex-direction:column;gap:10px}nav{gap:12px}.hero{padding:62px 0}.hero p{font-size:14px}.products{grid-template-columns:1fr}.product-image{height:230px}.benefits{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.toolbar{display:block}.search-box{margin-bottom:12px}}
-</style>
-</head>
+:root{--gold:#d7ad55;--gold2:#f2d58b;--bg:#090909;--panel:#151515;--muted:#b9b3a7;--line:#382d1c;--white:#f8f5ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit}.wrap{width:min(1080px,92%);margin:auto}header{border-bottom:1px solid var(--line);background:#0d0d0d}.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{color:var(--gold2);font-weight:800;text-decoration:none;letter-spacing:.4px}.back{color:var(--gold2);font-size:13px;text-decoration:none}.crumb{color:var(--muted);font-size:12px;margin:25px 0}.product{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start;padding:10px 0 55px}.photo{min-height:390px;background:linear-gradient(135deg,#292116,#111);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden;color:var(--gold2);font-size:65px}.photo img{width:100%;height:100%;max-height:520px;object-fit:contain;background:#fff}.tag{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:800}.title{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:10px 0 17px}.price{font-size:25px;color:var(--gold2);font-weight:800;margin:20px 0}.description{color:#c9c1b3;white-space:pre-line}.buy{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;text-decoration:none;font-weight:900;padding:14px 25px;border-radius:6px;margin-top:18px}.notice{color:#989184;font-size:11px;margin-top:20px}.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-top:25px}.panel h2{font-size:18px;color:var(--gold2);margin-top:0}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:35px}.error{color:#f3a4a4}@media(max-width:700px){.top{padding:14px 0;align-items:flex-start;flex-direction:column}.product{grid-template-columns:1fr;gap:22px}.photo{min-height:280px}}
+</style></head>
 <body>
-<header>
-  <div class="wrap top">
-    <a class="brand" href="#"><span class="brand-mark">✦</span><span>DISCOVER AMAZING DEALS</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#categories">Categories</a>
-      <a href="#deals">Shop Products</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="eyebrow">Smart finds · Great value</div>
-      <h1>Discover Amazing Products <span>&amp; Exclusive Deals</span></h1>
-      <p>Explore useful everyday finds, clever gadgets and hand-picked products. Discover something special for your home, lifestyle and more.</p>
-      <a class="cta" href="#deals">EXPLORE THE STORE&nbsp; →</a>
-      <div class="trust-row"><span>Hand-picked product finds</span><span>Easy online shopping</span><span>New discoveries</span></div>
-    </div>
-  </section>
-
-  <section class="wrap" id="categories">
-    <div class="section-head"><div><div class="eyebrow">Browse by interest</div><h2>Shop Categories</h2><p>Find products in the categories you love.</p></div></div>
-    <div class="category-grid">
-      <a class="category-tile" href="#deals" data-jump-category="fashion"><span class="category-icon">✧</span><strong>Fashion &amp; Beauty</strong><small>Style and personal care</small></a>
-      <a class="category-tile" href="#deals" data-jump-category="kitchen"><span class="category-icon">♨</span><strong>Kitchen Gadgets</strong><small>Useful cooking finds</small></a>
-      <a class="category-tile" href="#deals" data-jump-category="home"><span class="category-icon">⌂</span><strong>Home &amp; Living</strong><small>Everyday home essentials</small></a>
-      <a class="category-tile" href="#deals" data-jump-category="electronics"><span class="category-icon">⌁</span><strong>Electronics</strong><small>Smart tech accessories</small></a>
-    </div>
-  </section>
-
-  <section class="deals-section" id="deals">
-    <div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Selected product finds</div><h2>Featured Products</h2><p>Explore our latest finds and available deals.</p></div></div>
-      <div class="toolbar"><div class="search-box"><input type="search" id="product-search" placeholder="Search products..." aria-label="Search products"></div></div>
-      <div id="category-filters" class="category-list"><button class="category-btn active" data-category="all">All Products</button></div>
-      <div class="products" id="product-list"><p class="message">Loading products...</p></div>
-      <p class="disclosure">Affiliate disclosure: Some links on this website are affiliate links. If you purchase through them, we may earn a commission at no extra cost to you. Prices, availability and product details may change; please confirm them on the seller's website before purchasing.</p>
-    </div>
-  </section>
-
-  <section class="why">
-    <div class="wrap">
-      <div class="eyebrow">Shopping made simple</div><h2>Why Explore With Us?</h2>
-      <div class="benefits">
-        <div class="benefit"><b>Useful Product Finds</b><p>Discover interesting products selected to make everyday life easier.</p></div>
-        <div class="benefit"><b>Simple Shopping Journey</b><p>Choose a product and continue to the seller's website to review the offer.</p></div>
-        <div class="benefit"><b>Fresh Discoveries</b><p>Visit again to explore new products and deals as our collection grows.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="info-section" id="about">
-    <div class="wrap"><div class="eyebrow">A little about us</div><h2>About Us</h2>
-      <p>Welcome to Discover Amazing Products &amp; Exclusive Deals. We share useful products, interesting finds and online shopping deals to help visitors discover items for everyday life. Our goal is to make discovering products simple and enjoyable.</p>
-    </div>
-  </section>
-  <section class="info-section" id="contact">
-    <div class="wrap"><div class="eyebrow">We would love to hear from you</div><h2>Contact Us</h2>
-      <p>Have a question about our website or a product? Contact us by email: <a href="mailto:tahirmahmood6545@gmail.com" style="color:var(--gold2)">tahirmahmood6545@gmail.com</a></p>
-    </div>
-  </section>
+<header><div class="wrap top"><a class="brand" href="index.html">✦ DISCOVER AMAZING DEALS</a><a class="back" href="index.html">← Back to Store</a></div></header>
+<main class="wrap">
+<div class="crumb"><a href="index.html">Home</a> / Product Details</div>
+<div id="product-content"><p>Loading product details...</p></div>
 </main>
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals</span>
-    <span><a href="#about">About Us</a><a href="#contact">Contact</a></span>
-  </div>
-</footer>
-
+<footer><div class="wrap">© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals</div></footer>
 <script>
-const SUPABASE_URL = "https://gygjxlfxnirmxdwzqoft.supabase.co";
-const SUPABASE_KEY = "sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
-const list = document.getElementById("product-list");
-const searchInput = document.getElementById("product-search");
-const categoryBox = document.getElementById("category-filters");
-let allProducts = [];
-let selectedCategory = "all";
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  })[char]);
+const SUPABASE_URL="https://gygjxlfxnirmxdwzqoft.supabase.co";
+const SUPABASE_KEY="sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
+const root=document.getElementById("product-content");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function loadProduct(){
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id){root.innerHTML='<p class="error">Product link is missing. Please return to the store.</p>';return;}
+ try{
+  const url=`${SUPABASE_URL}/rest/v1/products?select=id,title,category,description,image_url,affiliate_url,price,status&id=eq.${encodeURIComponent(id)}&status=eq.Published`;
+  const res=await fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`}});
+  if(!res.ok)throw new Error("Unable to load this product.");
+  const rows=await res.json();
+  if(!rows.length){root.innerHTML='<p class="error">This product is not available. Please browse the store for other products.</p>';return;}
+  const p=rows[0];document.title=`${p.title} | Discover Amazing Products`;
+  const image=/^https?:\/\//i.test(p.image_url||"")?`<img src="${esc(p.image_url)}" alt="${esc(p.title)}">`:'✦';
+  const buy=/^https:\/\//i.test(p.affiliate_url||"")?`<a class="buy" href="${esc(p.affiliate_url)}" target="_blank" rel="noopener noreferrer sponsored">BUY NOW ON ALIEXPRESS&nbsp; →</a>`:'';
+  root.innerHTML=`<article class="product"><div class="photo">${image}</div><div><div class="tag">${esc(p.category||"Featured Product")}</div><h1 class="title">${esc(p.title)}</h1><div class="price">${p.price!==null&&p.price!==undefined&&p.price!==""?`Rs. ${esc(p.price)}`:"Check latest price on seller's website"}</div><div class="description">${esc(p.description||"Explore this product and check the latest details from the seller.")}</div>${buy}<p class="notice">You will continue to the seller's website to review the current price, delivery options and product details. Prices and availability may change.</p><div class="panel"><h2>Shopping information</h2><p>Review the product details, seller information, delivery charges and return policy on AliExpress before placing an order.</p></div></div></article>`;
+ }catch(e){root.innerHTML='<p class="error">Product details could not be loaded. Please try again later.</p>';console.error(e);}
 }
-function renderCategories() {
-  const categories = [...new Set(allProducts.map(p => String(p.category || "").trim()).filter(Boolean))];
-  categoryBox.innerHTML = `
-    <button class="category-btn ${selectedCategory === "all" ? "active" : ""}" data-category="all">All Products</button>
-    ${categories.map(category => `
-      <button class="category-btn ${selectedCategory.toLowerCase() === category.toLowerCase() ? "active" : ""}" data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>
-    `).join("")}
-  `;
-}
-function renderProducts() {
-  const term = searchInput.value.trim().toLowerCase();
-  const filtered = allProducts.filter(product => {
-    const matchesCategory = selectedCategory === "all" || String(product.category || "").toLowerCase() === selectedCategory.toLowerCase();
-    const text = [product.title, product.category, product.description].join(" ").toLowerCase();
-    return matchesCategory && text.includes(term);
-  });
-  if (!filtered.length) {
-    list.innerHTML = '<p class="message">No products found. Try another search or category.</p>';
-    return;
-  }
-  list.innerHTML = filtered.map(product => {
-    const image = /^https?:\/\//i.test(product.image_url || "")
-      ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.title)}" loading="lazy">`
-      : "✦";
-    const link = /^https:\/\//i.test(product.affiliate_url || "") ? escapeHTML(product.affiliate_url) : "";
-    const price = product.price !== null && product.price !== undefined && product.price !== "" ? `Rs. ${escapeHTML(product.price)}` : "See latest price";
-    return `
-      <article class="card">
-        <div class="product-image">${image}</div>
-        <div class="card-content">
-          <div class="tag">${escapeHTML(product.category || "General")}</div>
-          <h3>${escapeHTML(product.title)}</h3>
-          <p>${escapeHTML(product.description || "Discover this product and view the latest details from the seller.")}</p>
-          <div class="deal">
-            <span class="price">${price}</span>
-            <div class="card-actions">
-              <a class="details-link" href="product.html?id=${encodeURIComponent(product.id)}">DETAILS</a>
-              ${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer sponsored">BUY NOW&nbsp; →</a>` : `<span class="price">Link unavailable</span>`}
-            </div>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-categoryBox.addEventListener("click", event => {
-  const button = event.target.closest(".category-btn");
-  if (!button) return;
-  selectedCategory = button.dataset.category;
-  renderCategories();
-  renderProducts();
-});
-document.querySelectorAll("[data-jump-category]").forEach(tile => {
-  tile.addEventListener("click", () => {
-    const wanted = tile.dataset.jumpCategory.toLowerCase();
-    const match = allProducts.find(p => String(p.category || "").toLowerCase().includes(wanted));
-    if (match) {
-      selectedCategory = match.category;
-      renderCategories();
-      renderProducts();
-    } else {
-      selectedCategory = "all";
-      renderCategories();
-      renderProducts();
-    }
-  });
-});
-searchInput.addEventListener("input", renderProducts);
-
-async function loadProducts() {
-  list.innerHTML = '<p class="message">Loading products...</p>';
-  try {
-    const url = `${SUPABASE_URL}/rest/v1/products?select=id,title,category,description,image_url,affiliate_url,price,status,created_at&status=eq.Published&order=created_at.desc`;
-    const response = await fetch(url, {
-      headers: {"apikey":SUPABASE_KEY, "Authorization":`Bearer ${SUPABASE_KEY}`}
-    });
-    if (!response.ok) throw new Error(await response.text());
-    allProducts = await response.json();
-    if (!allProducts.length) {
-      list.innerHTML = '<p class="message">No published products found yet.</p>';
-      renderCategories();
-      return;
-    }
-    renderCategories();
-    renderProducts();
-  } catch (error) {
-    console.error("Supabase error:", error);
-    list.innerHTML = '<p class="message">Products could not be loaded. Please try again later.</p>';
-  }
-}
-document.getElementById("year").textContent = new Date().getFullYear();
-loadProducts();
-</script>
-</body>
-</html>
+document.getElementById("year").textContent=new Date().getFullYear();loadProduct();
+</script></body></html>
