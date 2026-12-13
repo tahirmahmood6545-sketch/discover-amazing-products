@@ -238,7 +238,7 @@ searchInput.addEventListener("input", renderProducts);
 async function loadProducts() {
   list.innerHTML = '<p class="message">Loading products...</p>';
   try {
-    const url = `${SUPABASE_URL}/rest/v1/products?select=id,title,category,description,image_url,affiliate_url,price,status,created_at&status=eq.published&order=created_at.desc`;
+    const url = `${SUPABASE_URL}/rest/v1/products?select=id,title,category,description,image_url,affiliate_url,price,status,created_at&status=eq.Published&order=created_at.desc`;
     const response = await fetch(url, {
       headers: {"apikey":SUPABASE_KEY, "Authorization":`Bearer ${SUPABASE_KEY}`}
     });
