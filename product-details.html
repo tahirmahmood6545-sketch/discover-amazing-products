@@ -6,30 +6,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>Product Details | Discover Amazing Products</title>
+
 <style>
-:root{--gold:#d7ad55;--gold2:#f2d58b;--bg:#090909;--panel:#151515;--muted:#b9b3a7;--line:#382d1c}
+:root{
+--gold:#d7ad55;
+--gold2:#f2d58b;
+--bg:#090909;
+--panel:#151515;
+--muted:#b9b3a7;
+--line:#382d1c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f8f5ed;font-family:Arial,sans-serif;line-height:1.6}
+body{
+margin:0;background:var(--bg);color:#f8f5ed;
+font-family:Arial,sans-serif;line-height:1.6
+}
 a{color:inherit}
 .wrap{width:min(1080px,92%);margin:auto}
 header{border-bottom:1px solid var(--line);background:#0d0d0d}
-.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.top{
+min-height:72px;display:flex;align-items:center;
+justify-content:space-between;gap:15px
+}
 .brand,.back{color:var(--gold2);font-weight:bold;text-decoration:none}
 .crumb{color:var(--muted);font-size:13px;margin:25px 0}
-.product{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:10px 0 55px}
-.photo{min-height:390px;background:#151515;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}
-.photo img{width:100%;max-height:520px;object-fit:contain;background:white}
+.product{
+display:grid;grid-template-columns:1fr 1fr;
+gap:35px;padding:10px 0 35px
+}
+.photo{
+min-height:390px;background:#151515;
+border:1px solid var(--line);border-radius:12px;
+display:grid;place-items:center;overflow:hidden
+}
+.photo img{
+width:100%;max-height:520px;object-fit:contain;background:white
+}
 .tag{color:var(--gold);font-size:12px;text-transform:uppercase}
 .title{font-size:clamp(25px,4vw,40px);line-height:1.2}
 .price{font-size:25px;color:var(--gold2);font-weight:bold}
 .description{color:#c9c1b3;white-space:pre-line}
-.buy{display:inline-block;background:var(--gold);color:#17120a;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:6px;margin-top:18px}
-.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-top:25px}
+.buy{
+display:inline-block;background:var(--gold);color:#17120a;
+text-decoration:none;font-weight:bold;padding:14px 24px;
+border-radius:6px;margin-top:18px
+}
+.panel{
+padding:22px;background:var(--panel);
+border:1px solid var(--line);border-radius:9px;margin-top:25px
+}
 .error{color:#ff9999}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:35px}
-@media(max-width:700px){.top{padding:14px 0;align-items:flex-start;flex-direction:column}.product{grid-template-columns:1fr;gap:20px}.photo{min-height:280px}}
+.muted{color:var(--muted)}
+.reviews{margin-top:35px;margin-bottom:40px}
+.review-summary{
+display:flex;align-items:center;gap:15px;
+flex-wrap:wrap;margin-bottom:20px
+}
+.average{font-size:35px;color:var(--gold2);font-weight:bold}
+.stars{color:var(--gold);font-size:21px;letter-spacing:2px}
+.review-card{
+background:#111;border:1px solid var(--line);
+border-radius:8px;padding:16px;margin-top:12px
+}
+.review-name{font-weight:bold;color:var(--gold2)}
+.review-date{font-size:12px;color:var(--muted)}
+.review-text{white-space:pre-wrap;overflow-wrap:anywhere}
+input,textarea,select{
+width:100%;padding:12px;margin:7px 0 15px;
+background:#090909;color:white;
+border:1px solid var(--line);border-radius:6px;
+font:inherit
+}
+textarea{min-height:110px;resize:vertical}
+label{color:var(--gold2);font-size:14px}
+.submit{
+background:var(--gold);color:#17120a;
+border:0;border-radius:6px;padding:13px 22px;
+font-weight:bold;cursor:pointer
+}
+.submit:disabled{opacity:.6;cursor:wait}
+#review-message{margin-top:12px}
+footer{
+border-top:1px solid var(--line);padding:25px 0;
+color:var(--muted);font-size:12px;margin-top:35px
+}
+@media(max-width:700px){
+.top{padding:14px 0;align-items:flex-start;flex-direction:column}
+.product{grid-template-columns:1fr;gap:20px}
+.photo{min-height:280px}
+}
 </style>
 </head>
+
 <body>
 <header>
 <div class="wrap top">
@@ -39,21 +107,187 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </header>
 
 <main class="wrap">
-<div class="crumb"><a href="index.html">Home</a> / Product Details</div>
+<div class="crumb">
+<a href="index.html">Home</a> / Product Details
+</div>
+
 <div id="product-content">Loading product details...</div>
+
+<section class="reviews" id="reviews-section" hidden>
+<div class="panel">
+<h2>Customer Reviews & Ratings</h2>
+
+<div class="review-summary">
+<div class="average" id="average-rating">0.0</div>
+<div>
+<div class="stars" id="average-stars">☆☆☆☆☆</div>
+<div class="muted" id="review-count">0 reviews</div>
+</div>
+</div>
+
+<h3>Write a Review</h3>
+<form id="review-form">
+<label for="reviewer-name">Your Name</label>
+<input id="reviewer-name" maxlength="60"
+required minlength="2" placeholder="Enter your name">
+
+<label for="review-rating">Your Rating</label>
+<select id="review-rating" required>
+<option value="">Select stars</option>
+<option value="5">★★★★★ - Excellent</option>
+<option value="4">★★★★ - Very Good</option>
+<option value="3">★★★ - Good</option>
+<option value="2">★★ - Fair</option>
+<option value="1">★ - Poor</option>
+</select>
+
+<label for="review-text">Your Review</label>
+<textarea id="review-text" minlength="5" maxlength="1000"
+required placeholder="Write your experience..."></textarea>
+
+<button class="submit" id="review-submit" type="submit">
+SUBMIT REVIEW
+</button>
+<p id="review-message" class="muted" aria-live="polite"></p>
+</form>
+</div>
+
+<h3>What Customers Say</h3>
+<div id="review-list">
+<p class="muted">Loading reviews...</p>
+</div>
+</section>
 </main>
 
-<footer><div class="wrap">© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals</div></footer>
+<footer>
+<div class="wrap">
+© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals
+</div>
+</footer>
 
 <script>
 const SUPABASE_URL="https://gygjxlfxnirmxdwzqoft.supabase.co";
 const SUPABASE_KEY="sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
+
 const root=document.getElementById("product-content");
+const reviewsSection=document.getElementById("reviews-section");
+let currentProductId=null;
 
 function esc(v){
 return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
 }[c]));
+}
+
+function headers(){
+return {
+"apikey":SUPABASE_KEY,
+"Authorization":`Bearer ${SUPABASE_KEY}`
+};
+}
+
+function starText(number){
+return "★".repeat(number)+"☆".repeat(5-number);
+}
+
+async function loadReviews(){
+const list=document.getElementById("review-list");
+try{
+const url=`${SUPABASE_URL}/rest/v1/product_reviews?select=reviewer_name,rating,review_text,created_at&product_id=eq.${encodeURIComponent(currentProductId)}&order=created_at.desc`;
+
+const response=await fetch(url,{headers:headers()});
+if(!response.ok)throw new Error(await response.text());
+
+const reviews=await response.json();
+const count=reviews.length;
+
+const average=count
+?reviews.reduce((sum,r)=>sum+Number(r.rating),0)/count
+:0;
+
+document.getElementById("average-rating").textContent=average.toFixed(1);
+document.getElementById("average-stars").textContent=
+starText(Math.round(average));
+document.getElementById("review-count").textContent=
+`${count} ${count===1?"review":"reviews"}`;
+
+if(!count){
+list.innerHTML='<p class="muted">No reviews yet. Be the first to review this product!</p>';
+return;
+}
+
+list.innerHTML=reviews.map(r=>`
+<div class="review-card">
+<div class="review-name">${esc(r.reviewer_name)}</div>
+<div class="stars">${starText(Number(r.rating))}</div>
+<p class="review-text">${esc(r.review_text)}</p>
+<div class="review-date">
+${r.created_at?new Date(r.created_at).toLocaleDateString():""}
+</div>
+</div>
+`).join("");
+
+}catch(error){
+console.error(error);
+list.innerHTML='<p class="error">Reviews could not be loaded. Please try again later.</p>';
+}
+}
+
+async function submitReview(event){
+event.preventDefault();
+
+const message=document.getElementById("review-message");
+const button=document.getElementById("review-submit");
+
+const reviewer_name=document.getElementById("reviewer-name").value.trim();
+const rating=Number(document.getElementById("review-rating").value);
+const review_text=document.getElementById("review-text").value.trim();
+
+if(!reviewer_name||reviewer_name.length<2||!rating||
+rating<1||rating>5||review_text.length<5){
+message.textContent="Please complete all fields correctly.";
+message.className="error";
+return;
+}
+
+button.disabled=true;
+button.textContent="SUBMITTING...";
+message.textContent="Submitting your review...";
+message.className="muted";
+
+try{
+const response=await fetch(`${SUPABASE_URL}/rest/v1/product_reviews`,{
+method:"POST",
+headers:{
+...headers(),
+"Content-Type":"application/json",
+"Prefer":"return=minimal"
+},
+body:JSON.stringify({
+product_id:currentProductId,
+reviewer_name:reviewer_name,
+rating:rating,
+review_text:review_text
+})
+});
+
+if(!response.ok)throw new Error(await response.text());
+
+document.getElementById("review-form").reset();
+message.textContent="Thank you! Your review has been submitted.";
+message.className="muted";
+
+await loadReviews();
+
+}catch(error){
+console.error(error);
+message.textContent="Your review could not be submitted. Please try again.";
+message.className="error";
+}finally{
+button.disabled=false;
+button.textContent="SUBMIT REVIEW";
+}
 }
 
 async function loadProduct(){
@@ -67,13 +301,7 @@ return;
 try{
 const url=`${SUPABASE_URL}/rest/v1/products?select=id,title,category,description,image_url,affiliate_url,price,status&id=eq.${encodeURIComponent(id)}&status=ilike.published`;
 
-const response=await fetch(url,{
-headers:{
-"apikey":SUPABASE_KEY,
-"Authorization":`Bearer ${SUPABASE_KEY}`
-}
-});
-
+const response=await fetch(url,{headers:headers()});
 if(!response.ok)throw new Error(await response.text());
 
 const rows=await response.json();
@@ -84,6 +312,7 @@ return;
 }
 
 const p=rows[0];
+currentProductId=p.id;
 
 document.title=`${p.title} | Discover Amazing Products`;
 
@@ -101,7 +330,11 @@ root.innerHTML=`
 <div>
 <div class="tag">${esc(p.category||"Featured Product")}</div>
 <h1 class="title">${esc(p.title)}</h1>
-<div class="price">${p.price!==null&&p.price!==undefined&&p.price!==""?"Rs. "+esc(p.price):"Check latest price on seller's website"}</div>
+<div class="price">
+${p.price!==null&&p.price!==undefined&&p.price!==""
+?"Rs. "+esc(p.price)
+:"Check latest price on seller's website"}
+</div>
 <div class="description">${esc(p.description||"Explore this product and check the latest details from the seller.")}</div>
 ${buy}
 <p class="description">Prices and availability may change. Please confirm the latest details on the seller's website.</p>
@@ -112,6 +345,9 @@ ${buy}
 </div>
 </article>`;
 
+reviewsSection.hidden=false;
+await loadReviews();
+
 }catch(error){
 console.error(error);
 root.innerHTML='<p class="error">Product details could not be loaded. Please try again later.</p>';
@@ -119,6 +355,8 @@ root.innerHTML='<p class="error">Product details could not be loaded. Please try
 }
 
 document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("review-form").addEventListener("submit",submitReview);
+
 loadProduct();
 </script>
 </body>
