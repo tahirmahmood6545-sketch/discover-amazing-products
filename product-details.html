@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Product Details | Discover Amazing Products</title>
+<style>
+:root{--gold:#d7ad55;--gold2:#f2d58b;--bg:#090909;--panel:#151515;--muted:#b9b3a7;--line:#382d1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f8f5ed;font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit}
+.wrap{width:min(1080px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#0d0d0d}
+.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand,.back{color:var(--gold2);font-weight:bold;text-decoration:none}
+.crumb{color:var(--muted);font-size:13px;margin:25px 0}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:10px 0 55px}
+.photo{min-height:390px;background:#151515;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.photo img{width:100%;max-height:520px;object-fit:contain;background:white}
+.tag{color:var(--gold);font-size:12px;text-transform:uppercase}
+.title{font-size:clamp(25px,4vw,40px);line-height:1.2}
+.price{font-size:25px;color:var(--gold2);font-weight:bold}
+.description{color:#c9c1b3;white-space:pre-line}
+.buy{display:inline-block;background:var(--gold);color:#17120a;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:6px;margin-top:18px}
+.panel{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-top:25px}
+.error{color:#ff9999}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:700px){.top{padding:14px 0;align-items:flex-start;flex-direction:column}.product{grid-template-columns:1fr;gap:20px}.photo{min-height:280px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap top">
+<a class="brand" href="index.html">✦ DISCOVER AMAZING DEALS</a>
+<a class="back" href="index.html">← Back to Store</a>
+</div>
+</header>
+
+<main class="wrap">
+<div class="crumb"><a href="index.html">Home</a> / Product Details</div>
+<div id="product-content">Loading product details...</div>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Discover Amazing Products &amp; Exclusive Deals</div></footer>
+
+<script>
+const SUPABASE_URL="https://gygjxlfxnirmxdwzqoft.supabase.co";
+const SUPABASE_KEY="sb_publishable_aPF28pDRZLO_iG3jDn_K3w_NtOjfJKU";
+const root=document.getElementById("product-content");
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function loadProduct(){
+const id=new URLSearchParams(window.location.search).get("id");
+
+if(!id){
+root.innerHTML='<p class="error">Product ID is missing. Please return to the store and select a product.</p>';
+return;
+}
+
+try{
+const url=`${SUPABASE_URL}/rest/v1/products?select=id,title,category,description,image_url,affiliate_url,price,status&id=eq.${encodeURIComponent(id)}&status=ilike.published`;
+
+const response=await fetch(url,{
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":`Bearer ${SUPABASE_KEY}`
+}
+});
+
+if(!response.ok)throw new Error(await response.text());
+
+const rows=await response.json();
+
+if(!rows.length){
+root.innerHTML='<p class="error">Product not found or not published. <a href="index.html">Return to Store</a></p>';
+return;
+}
+
+const p=rows[0];
+
+document.title=`${p.title} | Discover Amazing Products`;
+
+const image=/^https?:\/\//i.test(p.image_url||"")
+?`<img src="${esc(p.image_url)}" alt="${esc(p.title)}">`
+:"✦";
+
+const buy=/^https:\/\//i.test(p.affiliate_url||"")
+?`<a class="buy" href="${esc(p.affiliate_url)}" target="_blank" rel="noopener noreferrer sponsored">BUY NOW ON ALIEXPRESS →</a>`
+:'<p class="error">Purchase link is not available.</p>';
+
+root.innerHTML=`
+<article class="product">
+<div class="photo">${image}</div>
+<div>
+<div class="tag">${esc(p.category||"Featured Product")}</div>
+<h1 class="title">${esc(p.title)}</h1>
+<div class="price">${p.price!==null&&p.price!==undefined&&p.price!==""?"Rs. "+esc(p.price):"Check latest price on seller's website"}</div>
+<div class="description">${esc(p.description||"Explore this product and check the latest details from the seller.")}</div>
+${buy}
+<p class="description">Prices and availability may change. Please confirm the latest details on the seller's website.</p>
+<div class="panel">
+<h3>Shopping Information</h3>
+<p>Review the seller information, delivery charges and return policy on AliExpress before placing an order.</p>
+</div>
+</div>
+</article>`;
+
+}catch(error){
+console.error(error);
+root.innerHTML='<p class="error">Product details could not be loaded. Please try again later.</p>';
+}
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+loadProduct();
+</script>
+</body>
+</html>
