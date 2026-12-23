@@ -283,7 +283,7 @@ function productCard(p){
 // Use the supplied AliExpress image for the Oil Spray Dispenser if its database image is missing.
 // Keep the database image for all other products.
 const manualImageOverrides=[
-{match:/oil spray dispenser/i,url:"https://ae-pic-a1.aliexpress-media.com/kf/S7b0dd0e25e20464d808b3a1f795d551cx.jpg_80x80.jpg",affiliateUrl:"https://s.click.aliexpress.com/e/_c3O2IjwS"}
+{match:/oil spray dispenser/i,url:"https://ae-pic-a1.aliexpress-media.com/kf/S7b0dd0e25e20464d808b3a1f795d551cx.jpg",affiliateUrl:"https://s.click.aliexpress.com/e/_c3O2IjwS"}
 ];
 const override=manualImageOverrides.find(item=>item.match.test(String(p.title||"")));
 // Accept normal HTTPS/HTTP image URLs and AliExpress protocol-relative URLs.
