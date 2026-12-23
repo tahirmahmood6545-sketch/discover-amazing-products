@@ -280,16 +280,23 @@ return `<div class="rating"><span class="stars">${stars}</span> ${stats.average.
 }
 
 function productCard(p){
+// Use the supplied AliExpress image for the Oil Spray Dispenser if its database image is missing.
+// Keep the database image for all other products.
+const manualImageOverrides=[
+{match:/oil spray dispenser/i,url:"https://ae-pic-a1.aliexpress-media.com/kf/S7b0dd0e25e20464d808b3a1f795d551cx.jpg_80x80.jpg",affiliateUrl:"https://s.click.aliexpress.com/e/_c3O2IjwS"}
+];
+const override=manualImageOverrides.find(item=>item.match.test(String(p.title||"")));
 // Accept normal HTTPS/HTTP image URLs and AliExpress protocol-relative URLs.
-const rawImage=String(p.image_url||"").trim();
+const rawImage=String((override&&override.url)||p.image_url||"").trim();
 const imageUrl=rawImage.startsWith("//")?`https:${rawImage}`:/^https?:\/\//i.test(rawImage)?rawImage:"";
 const image=imageUrl
 ?`<img src="${esc(imageUrl)}" alt="${esc(p.title||"Product image")}" loading="lazy" onerror="this.onerror=null;this.closest('.product-image').classList.add('image-missing');this.remove();">`
 :"";
 
 const detailLink=`product-details.html?id=${encodeURIComponent(p.id)}`;
-const dealLink=/^https:\/\//i.test(p.affiliate_url||"")
-?esc(p.affiliate_url):"#";
+const dealUrl=(override&&override.affiliateUrl)||p.affiliate_url;
+const dealLink=/^https:\/\//i.test(dealUrl||"")
+?esc(dealUrl):"#";
 
 return `
 <article class="card">
